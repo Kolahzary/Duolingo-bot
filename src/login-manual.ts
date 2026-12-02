@@ -15,13 +15,15 @@ dotenv.config();
     // "login-manual" implies interaction.
     const config = getBrowserConfig();
     config.headless = false; // Force headful for manual interaction
+    config.channel = 'chrome'; // Use installed Google Chrome to avoid auth blocks on Chrome for Testing
     const browser = await chromium.launch(config);
 
     const storageStatePath = getStatePath();
     const logDir = createLogDirectory('login-manual');
     console.log(`Log directory: ${logDir} `);
 
-    const context = await browser.newContext(getContextOptions());
+    const { userAgent: _ignored, ...contextOptions } = getContextOptions();
+    const context = await browser.newContext(contextOptions);
     const page = await context.newPage();
 
     let loggedIn = false;

@@ -34,11 +34,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: state
-          # Use run_id to ensure we always save a new cache entry with the updated state
-          key: state-${{ runner.os }}-${{ github.run_id }}
-          # Restore from the most recent cache with this prefix
+          # Include assets/state.bin hash so pushing a refreshed state invalidates stale cached state
+          key: state-${{ runner.os }}-${{ hashFiles('assets/state.bin') }}-${{ github.run_id }}
+          # Restore only from caches matching the current assets/state.bin
           restore-keys: |
-            state-${{ runner.os }}-
+            state-${{ runner.os }}-${{ hashFiles('assets/state.bin') }}-
 
       - name: Run Practice
         env:

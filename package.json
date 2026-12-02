@@ -15,8 +15,10 @@
     "get-status": "pnpm run exec-script src/get-status.ts",
     "switch-language": "pnpm run exec-script src/switch-language.ts",
     "practice": "pnpm run exec-script src/practice.ts",
+    "practice-lessons": "pnpm run exec-script src/practice-lessons.ts",
     "encrypt-state": "pnpm run exec-script src/scripts/encrypt-state.ts",
-    "decrypt-state": "pnpm run exec-script src/scripts/decrypt-state.ts"
+    "decrypt-state": "pnpm run exec-script src/scripts/decrypt-state.ts",
+    "import-token": "pnpm run exec-script src/scripts/import-token.ts"
   },
   "keywords": [],
   "author": "Shadman Kolahzary",
